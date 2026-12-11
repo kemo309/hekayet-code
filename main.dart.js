@@ -121474,7 +121474,7 @@ this.az()},
 aCX(){return A.amR(new A.aT2(this))},
 E(a){return this.aCX()}}
 A.aT2.prototype={
-$2(a,b){var s=null,r=b.b,q=r>400?400:r*0.94
+$2(a,b){var s=null,r=b.b,q=r>720?720:r*0.94
 return A.eT(A.cv(A.mK(A.aN(16),new A.vX(1.7777777777777777,A.wn(A.bpJ(this.a.a.c),B.x,!0),s),B.bI),s,q),s,s)},
 $S:740}
 A.a_f.prototype={
