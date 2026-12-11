@@ -1,0 +1,29 @@
+# بيشترك توكنات إشعارات الويب في نفس توبيكات الموبايل (students و stage_<id>)،
+# عشان الإشعارات اللي بتتبعت من Firebase Console على التوبيك توصل للويب كمان
+# من غير أي تغيير في طريقة الإرسال.
+#
+# محتاج سر واحد في الريبو: FIREBASE_SERVICE_ACCOUNT
+# (Project settings → Service accounts → Generate new private key، والملف كله
+# يتحط في الأسرار زي ما هو).
+name: web push topics
+
+on:
+  workflow_dispatch:
+  schedule:
+    # كل ساعة: بيلم أي توكن ويب جديد ويشتركه في التوبيك.
+    - cron: '0 * * * *'
+
+jobs:
+  subscribe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install firebase-admin
+        run: npm install --no-save firebase-admin@12
+      - name: subscribe web tokens to topics
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tools/subscribe-web-tokens.mjs
