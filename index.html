@@ -27,6 +27,21 @@
   </style>
 </head>
 <body>
+  <!-- إشعارات الويب: بيعرّف window.hcPush قبل ما التطبيق يقوم. -->
+  <script src="push_web.js" defer></script>
+  <!-- الـ service worker الوحيد للموقع: بيتسجل على طول على scope /hekayet-code/
+       (نفس مسار الموقع)، وبيشتغل للتسطيب وللإشعارات مع بعض. -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker
+          .register('firebase-messaging-sw.js', { scope: './' })
+          .catch(function (error) {
+            console.warn('service worker:', error);
+          });
+      });
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -2,10 +2,11 @@
     "name": "حكاية كود",
     "short_name": "حكاية كود",
     "start_url": ".",
+    "scope": "./",
     "display": "standalone",
     "background_color": "#1877F2",
     "theme_color": "#1877F2",
-    "description": "دروس البرمجة والأسئلة والامتحانات - البشمهندس محمد محمود",
+    "description": "دروس البرمجة والأسئلة والامتحانات",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
